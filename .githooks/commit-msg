@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# Di branch main, judul commit wajib v1.<angka>. Branch lain bebas.
+[ "$(git symbolic-ref --quiet --short HEAD)" = "main" ] || exit 0
+subject=$(sed -n '/^#/d; /^[[:space:]]*$/d; p; ' "$1" | head -n 1)
+if ! [[ $subject =~ ^v1\.[0-9]+$ ]]; then
+  echo "DITOLAK: di branch main, judul commit harus v1.x (misalnya v1.2). Judul Anda: \"$subject\"" >&2
+  exit 1
+fi
